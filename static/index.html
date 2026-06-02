@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>AI 护肤人格解码器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css?v=16" />
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+      <header class="header">
+        <div class="sys-info">
+          <span class="dot"></span>
+          SKIN/OS · V0.4.2 · 不稳定测试版
+        </div>
+        <h1 class="title">
+          <span class="title-green">AI 护肤</span>
+          <span class="title-pink">人格解码器</span>
+        </h1>
+      </header>
+
+      <div class="share-viewport" id="share-viewport">
+      <section class="upload-panel" id="upload-panel">
+        <div class="evidence-stage" id="evidence-stage">
+          <div class="evidence-bar">
+            <span class="evidence-prompt" id="evidence-prompt">&gt; 等待上传罪证</span>
+            <span class="evidence-status" id="status-label">状态：待机</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input
+              type="file"
+              id="file-input"
+              accept="image/jpeg,image/png,image/webp"
+              capture="environment"
+              hidden
+            />
+            <div class="dropzone-inner" id="dropzone-inner">
+              <div class="upload-icon">▣</div>
+              <div class="upload-title">上传护肤架</div>
+              <div class="upload-hint">
+                点一下拍照 · 或选图 · jpg / png / webp · 最大 8mb
+              </div>
+            </div>
+            <img id="preview" class="preview hidden" alt="上传预览" />
+            <div class="scan-overlay hidden" id="scan-overlay" aria-hidden="true">
+              <div class="scan-noise"></div>
+              <div class="scan-grid-lines"></div>
+              <div class="scan-beam scan-beam-pink"></div>
+              <div class="scan-beam scan-beam-pink scan-beam-2"></div>
+            </div>
+          </label>
+        </div>
+
+        <div class="panel-warning">
+          警告：将对当事人进行无授权人格扫描
+        </div>
+      </section>
+
+      <section class="scan-terminal hidden" id="scan-terminal" aria-live="polite">
+        <div class="scan-terminal-head">
+          <span class="scan-terminal-label">扫描中…</span>
+          <span class="scan-pct" id="scan-pct">0%</span>
+        </div>
+        <div class="scan-bar-track">
+          <div class="scan-bar-fill" id="scan-bar-fill"></div>
+        </div>
+        <div class="boot-log" id="boot-log"></div>
+      </section>
+
+      <section class="diagnosis hidden" id="diagnosis">
+        <article class="report">
+          <header class="report-header reveal-section">
+            <div class="report-top">
+              <span class="report-badge" id="report-badge">&gt; 诊断完成</span>
+              <span class="report-integrity" id="report-integrity">INTEGRITY: COMPROMISED</span>
+            </div>
+            <pre class="ascii-box" id="ascii-box" aria-hidden="true"></pre>
+            <div class="report-meta">
+              <span class="report-date" id="report-date"></span>
+            </div>
+          </header>
+
+          <section class="report-block report-block--mbti reveal-section">
+            <h2 class="section-title">&gt;&gt; 护肤 MBTI</h2>
+            <pre class="report-ascii" id="report-ascii" aria-hidden="true"></pre>
+            <div class="report-mbti-line">
+              <span class="mbti-bracket">【</span>
+              <span class="mbti-code" id="mbti-code">ESTJ</span>
+              <span class="mbti-dot"> · </span>
+              <span class="mbti-label" id="mbti-label">护肤主管型</span>
+              <span class="mbti-bracket">】</span>
+            </div>
+            <div class="report-tagline" id="tagline">#伪装成成分专家的免税店VIP</div>
+            <div class="mbti-dimensions" id="mbti-dimensions" aria-label="MBTI 四维判定"></div>
+          </section>
+
+          <section class="report-block report-block--metrics reveal-section">
+            <h2 class="section-title">&gt;&gt; 消费病灶扫描</h2>
+            <div class="report-metrics" id="report-metrics"></div>
+          </section>
+
+          <section class="report-block report-block--toxic reveal-section">
+            <h2 class="section-title">&gt;&gt; 致命缺点 🚩</h2>
+            <div class="toxic-box-body" id="toxic-trait"></div>
+          </section>
+        </article>
+      </section>
+      </div>
+
+      <div class="action-bar hidden" id="action-bar">
+        <p class="share-hint">↑ 截图上方一屏即可发小红书</p>
+        <button type="button" class="term-btn term-btn--green" id="copy-btn">[ 复制诊断 ]</button>
+        <button type="button" class="term-btn term-btn--pink" id="rescan-btn">[ 重新扫描 ]</button>
+      </div>
+
+      <div class="error hidden" id="error"></div>
+    </div>
+
+    <script src="/static/app.js?v=17"></script>
+  </body>
+</html>
