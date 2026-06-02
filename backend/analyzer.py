@@ -6,8 +6,8 @@ from typing import Any
 
 from openai import AsyncOpenAI
 
-from prompt import SYSTEM_PROMPT, USER_PROMPT
-from mbti_definitions import AXIS_ORDER, letters_from_code, pole_for_letter
+from .prompt import SYSTEM_PROMPT, USER_PROMPT
+from .mbti_definitions import AXIS_ORDER, letters_from_code, pole_for_letter
 
 DASHSCOPE_COMPAT_BASE = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 

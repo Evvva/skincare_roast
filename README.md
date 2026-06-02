@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 护肤人格解码器 (SKIN/OS)
 
-## Getting Started
+Upload a photo of your skincare shelf and get an AI-generated MBTI-style roast diagnosis — built for screenshot sharing.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Backend:** Python · FastAPI · OpenAI-compatible vision API (DashScope / OpenAI)
+- **Frontend:** Static HTML / CSS / JS served by FastAPI
+- **Python env:** Conda `llm` (used by `./run.sh`)
+
+## Project layout
+
+```
+backend/          Python API (analyzer, prompts, storage)
+static/           Web UI (index.html, app.js, style.css)
+data/
+  uploads/        Cached upload images (gitignored)
+  results/        Cached diagnosis JSON (gitignored)
+run.sh            Dev server launcher (activates conda env llm)
+requirements.txt  Python dependencies
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Activate the `llm` conda environment:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   conda activate llm
+   pip install -r requirements.txt
+   ```
 
-## Learn More
+2. Create a `.env` file with your API key:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   LLM_PROVIDER=dashscope
+   DASHSCOPE_API_KEY=your-key-here
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   ./run.sh
+   ```
 
-## Deploy on Vercel
+   `run.sh` activates `llm`, installs deps, and runs `uvicorn backend.main:app`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `LLM_PROVIDER` | `dashscope` | `dashscope` or `openai` |
+| `DASHSCOPE_API_KEY` | — | DashScope API key |
+| `DASHSCOPE_VISION_MODEL` | `qwen-vl-max` | Vision model for DashScope |
+| `OPENAI_API_KEY` | — | OpenAI API key (when provider is `openai`) |
+| `OPENAI_VISION_MODEL` | `gpt-4o` | Vision model for OpenAI |
+| `DATA_DIR` | `./data` | Upload and result cache directory |
+| `PORT` | `3000` | Server port |
+| `ANALYZE_TIMEOUT` | `90` | Analysis timeout in seconds |

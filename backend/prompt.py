@@ -1,4 +1,4 @@
-from mbti_definitions import build_prompt_rubric
+from .mbti_definitions import build_prompt_rubric
 
 _RUBRIC = build_prompt_rubric()
 

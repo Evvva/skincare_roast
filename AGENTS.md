@@ -1,5 +1,10 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Agent notes
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Python FastAPI app — not Next.js.
+
+- **Run:** `./run.sh` (conda env `llm`, uvicorn `backend.main:app`)
+- **Backend:** `backend/` — analyzer, prompts, storage, MBTI definitions
+- **Frontend:** `static/` — plain HTML/CSS/JS
+- **Data:** `data/uploads/`, `data/results/` (gitignored except `.gitkeep`)
+
+When editing Python, use the `llm` conda environment.

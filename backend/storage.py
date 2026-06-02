@@ -22,7 +22,8 @@ def image_hash(data: bytes) -> str:
 
 class DiagnosisStore:
     def __init__(self, root: Path | None = None) -> None:
-        base = Path(os.getenv("DATA_DIR", str(root or Path(__file__).parent / "data")))
+        project_root = Path(__file__).resolve().parent.parent
+        base = Path(os.getenv("DATA_DIR", str(root or project_root / "data")))
         self.root = base
         self.uploads_dir = base / "uploads"
         self.results_dir = base / "results"

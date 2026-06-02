@@ -27,7 +27,7 @@ echo "▸ 数据目录: ${DATA_DIR}"
 echo "▸ 手机同 WiFi 访问: http://$(ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}'):${PORT}"
 
 if [ "${UVICORN_RELOAD}" = "1" ]; then
-  exec uvicorn main:app --reload --host "${HOST}" --port "${PORT}"
+  exec uvicorn backend.main:app --reload --host "${HOST}" --port "${PORT}"
 else
-  exec uvicorn main:app --host "${HOST}" --port "${PORT}"
+  exec uvicorn backend.main:app --host "${HOST}" --port "${PORT}"
 fi

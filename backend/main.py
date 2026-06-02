@@ -8,14 +8,14 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from starlette.staticfiles import StaticFiles
 
-from analyzer import analyze_image
-from storage import DiagnosisStore, image_hash
+from .analyzer import analyze_image
+from .storage import DiagnosisStore, image_hash
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("skin_os")
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
 STORE = DiagnosisStore()
 MAX_BYTES = 8 * 1024 * 1024
